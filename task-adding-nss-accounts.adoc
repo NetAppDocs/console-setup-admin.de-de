@@ -62,10 +62,10 @@ NOTE: NetApp verwendet Microsoft Entra ID als Identitätsanbieter für Authentif
 Nach erfolgreicher Anmeldung speichert NetApp den NSS-Benutzernamen.
 
 +
-Dies ist eine systemgenerierte ID, die Ihrer E-Mail-Adresse zugeordnet ist. Auf der Seite *NSS Management* können Sie Ihre E-Mail-Adresse über das image:icon-nss-menu.png["Ein Symbol mit drei horizontalen Punkten"] Menü anzeigen.
+Dies ist eine systemgenerierte ID, die Ihrer E-Mail-Adresse zugeordnet ist. Auf der Seite *NSS Management* können Sie Ihre E-Mail-Adresse über das image:icon-action.png["Ein Symbol mit drei horizontalen Punkten"] Menü anzeigen.
 
 +
-** Wenn Sie Ihre Anmelde-Credential-Tokens jemals aktualisieren müssen, gibt es im image:icon-nss-menu.png["Ein Symbol mit drei horizontalen Punkten"] Menü auch die Option *Anmeldeinformationen aktualisieren*.
+** Wenn Sie Ihre Anmelde-Credential-Tokens jemals aktualisieren müssen, gibt es im image:icon-action.png["Ein Symbol mit drei horizontalen Punkten"] Menü auch die Option *Anmeldeinformationen aktualisieren*.
 +
 Bei Nutzung dieser Option müssen Sie sich erneut anmelden. Beachten Sie, dass das Token für diese Konten nach 90 Tagen abläuft. Eine Benachrichtigung wird veröffentlicht, um Sie darauf hinzuweisen.
 
