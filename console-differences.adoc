@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: console-differences.html 
-keywords: netapp console, netapp console local deployment, comparison, saas, self-hosted, deployment modes, on-premises, cloud, storage management, data sovereignty, agentless, ONTAP fleet management, policy enforcement, storage class policies, data residency, vCenter, fleet management, workload analyzer, identity federation, autonomous, active directory, bring-your-own-license, local 
-summary: NetApp Console ist eine SaaS-Anwendung, die Console-Agenten zur Verwaltung von Cloud- und On-Premises-Speichersystemen verwendet. NetApp Console lokale Bereitstellung ist eine selbstgehostete, agentenlose virtuelle Maschine für das ONTAP Flottenmanagement im Unternehmensmaßstab mit Richtliniendurchsetzung, Driftkorrektur und vollständiger Datenhoheit. 
+keywords: netapp console, netapp console local deployment, compare, saas, self-hosted, virtual machine, VM, storagegrid, e-series, backup and recovery, disaster recovery, fleet management, storage class policies, data sovereignty, active directory, bring-your-own-license, autonomous, local 
+summary: 'Vergleich von NetApp Console (SaaS) mit der lokalen Bereitstellung von NetApp Console, einer selbstgehosteten virtuellen Maschine (VM) für ONTAP, StorageGRID und E-Series Systeme.' 
 ---
 = Unterschiede zwischen NetApp Console und NetApp Console lokaler Bereitstellung
 :hardbreaks:
@@ -13,48 +13,47 @@ summary: NetApp Console ist eine SaaS-Anwendung, die Console-Agenten zur Verwalt
 :imagesdir: ./media/
 
 
+[role="lead"]
+Ein Vergleich von NetApp Console und NetApp Console local deployment zeigt, welche Lösung für Ihre Umgebung, Storage Systeme und Datenservices geeignet ist. NetApp Console verwendet Console-Agenten, die Sie in Ihrer Umgebung einsetzen. Console local deployment ist eine agentenlose virtuelle Maschine (VM), die lokale ONTAP-, StorageGRID- und E-Series-Systeme mit richtliniengesteuertem Storage-Management managt.
 
-NOTE: Die NetApp Console eignet sich, wenn Cloud- und On-Premises-Umgebungen verwaltet werden und NetApp die Plattforminfrastruktur übernimmt. Die lokale Bereitstellung der NetApp Console ist geeignet, wenn eine große On-Premises ONTAP Umgebung verwaltet wird und volle Datenhoheit sowie richtlinienbasierte Speicherverwaltung erforderlich sind.
+
+NOTE: NetApp Console ist die richtige Wahl, wenn Sie Cloud- und On-Premises-Umgebungen managen und NetApp die Plattforminfrastruktur überlassen möchten. NetApp Console local deployment ist die richtige Wahl, wenn Sie eine große On-Premises-Storage-Umgebung managen und eine richtliniengesteuerte Storage-Verwaltung sowie Verwaltungsdatenverkehr benötigen, der in Ihrer eigenen Infrastruktur verbleibt.
 
 
 
 [[netapp-console]]
 == NetApp Console
 
-NetApp hostet und wartet die NetApp Console als SaaS-Anwendung. Die Anmeldung erfolgt und die Speicherverwaltung kann sofort begonnen werden. Zur Verwaltung von Speichersystemen werden schlanke Console-Agenten in Ihren Cloud- oder On-Premises-Umgebungen bereitgestellt. Die Agenten stellen eine ausgehende Verbindung zur NetApp Console-Plattform her, und NetApp übernimmt die Plattform-Authentifizierung, Upgrades und die Verfügbarkeit automatisch.
+NetApp hostet und verwaltet NetApp Console als SaaS-Applikation. Zum Managen von Storage-Systemen setzen Sie Console Agents in Ihren Cloud- oder On-Premises-Umgebungen ein. Agents stellen ausgehend eine Verbindung zur NetApp Console Plattform her, und NetApp übernimmt Plattformauthentifizierung, Upgrades und Verfügbarkeit automatisch.
 
 NetApp Console unterstützt außerdem den eingeschränkten Modus (Installation in Ihrer eigenen öffentlichen Cloud mit begrenzter ausgehender Konnektivität) und den privaten Modus (Installation lokal oder in Ihrer Cloud ohne Konnektivität zur NetApp Console Plattform, einschließlich Air-Gap-Umgebungen).
 
-https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Erfahren Sie mehr über die Bereitstellungsmodi der NetApp Console"].
+https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Erfahren Sie mehr über die Bereitstellungsmodi der NetApp Console"^].
 
-NetApp Console unterstützt die breiteste Palette von Speichersystemen, einschließlich Cloud-Speicher wie Amazon FSx für ONTAP, Cloud Volumes ONTAP, Amazon S3, Google Cloud Storage, E-Series, StorageGRID und lokale ONTAP Cluster. Es besteht Zugriff auf die vollständige Suite der NetApp Datenservices, einschließlich NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Ransomware Resilience, NetApp Copy and Sync und NetApp Data Classification. NetApp Console bietet zudem Supportvertragsfunktionen wie Digital Advisor, Lifecycle Planning und Nachhaltigkeits-Dashboards.
+NetApp Console unterstützt das breiteste Spektrum an Storage Systemen, darunter Amazon FSx for ONTAP, Cloud Volumes ONTAP, Amazon S3, Google Cloud Storage, lokale ONTAP Cluster, E-Series und StorageGRID. Sie bietet außerdem NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Ransomware Resilience, NetApp Copy and Sync, NetApp Data Classification sowie Supportvertragsfunktionen wie Digital Advisor, Lifecycle Planning und Sustainability Dashboards.
 
-NetApp Console eignet sich am besten für Organisationen, die Hybrid-Cloud-Umgebungen verwalten und dabei den größtmöglichen Funktionsumfang, weniger Aufwand für den reibungslosen Betrieb und flexible Lizenzierung wünschen.
-
-https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["Informationen zur NetApp Console^."]
+https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["Erfahren Sie mehr über die NetApp Console"^].
 
 
 
 [[netapp-console-local-deployment]]
 == NetApp Console lokale Bereitstellung
 
-NetApp Console lokale Bereitstellung ermöglicht den Betrieb der NetApp Console-Steuerungsebene vollständig innerhalb Ihrer eigenen lokalen Infrastruktur, ohne dass Verwaltungsdatenverkehr Ihre Umgebung verlässt. Die Console wird als virtuelle Maschine mithilfe eines virtuellen Appliance-Images bereitgestellt und wie jede andere virtuelle Maschine in Ihrer vCenter Umgebung verwaltet. Es sind keine Console-Agenten erforderlich. Die virtuelle Maschine kommuniziert direkt mit Ihren ONTAP Clustern.
+Console local deployment ermöglicht es Ihnen, die NetApp Console Kontrollebene vollständig innerhalb Ihrer eigenen On-Premises-Infrastruktur auszuführen. Der Management-Datenverkehr verbleibt in Ihrer Umgebung, mit Ausnahme der Funktionen, die ausgehenden Internetzugriff benötigen: AutoSupport Nachrichten an NetApp, Backups von NetApp Backup and Recovery in Amazon S3 oder Azure Blob Storage sowie Anfragen an den Endpunkt für das Large Language Model, den Sie konfigurieren. Sie setzen die virtuelle Maschine (VM) für Console local deployment über ein Image einer virtuellen Appliance ein und managen sie wie jede andere VM in Ihrer vCenter Umgebung. Es sind keine Console Agents erforderlich. Die VM für Console local deployment kommuniziert direkt mit den ONTAP-, StorageGRID- und E-Series-Systemen, die Sie managen.
 
-Während der private Modus der NetApp Console auch Air-Gap- und On-Premises-Bereitstellungen unterstützt, ist die lokale Bereitstellung der Console speziell für das Management von ONTAP-Flotten im Unternehmensmaßstab konzipiert. Sie bietet zusätzliche Funktionen, die in keinem NetApp Console-Bereitstellungsmodus verfügbar sind:
+Das lokale Console Deployment bietet diese Funktionen, die in keinem Console Deployment Modus von NetApp, einschließlich des privaten Modus, verfügbar sind:
 
 Speicherklassenrichtlinien:: Speicherstandards werden einmalig als wiederverwendbare Vorlagen definiert, die Leistungs-, Kapazitäts- und Tiering-Anforderungen bündeln. Die gesamte Bereitstellung erfolgt über genehmigte Klassen, und die lokale Bereitstellung über die Console überwacht kontinuierlich die Workloads auf Konformität und erkennt Abweichungen.
 Flottenmanagement:: Cluster werden in Ordner und Flotten organisiert, die die Unternehmensstruktur widerspiegeln, anschließend kann die Administration auf Organisations-, Ordner- oder Flottenebene delegiert werden.
 Workload Analyzer:: Latenz, Durchsatz, Ein-/Ausgabeoperationen pro Sekunde und Konfigurationsänderungen im Zeitverlauf korrelieren, um Leistungsprobleme zu identifizieren, bevor sie sich auf die Workloads auswirken.
 Integration großer Sprachmodelle:: Eine Verbindung zum eigenen großen Sprachmodell ermöglicht die Bereitstellung von Speicher mithilfe natürlicher Sprache, die Untersuchung von Warnmeldungen sowie das Erhalten kontextbezogener Antworten zur Speicherumgebung.
-Geführte und automatisierte Behebung:: Wenn eine Arbeitslast von ihrer Speicherklasse abweicht oder eine Warnung ausgelöst wird, bietet die lokale Bereitstellung von Console Fix-It-Empfehlungen. Geführte Schritte oder eine automatisierte Ein-Klick-Fehlerbehebung ermöglichen die Wiederherstellung der Compliance ohne manuelle Schritte.
+Geführte und automatisierte Behebung:: Die Compliance lässt sich mithilfe von Fix-It-Empfehlungen wiederherstellen, wenn eine Arbeitslast von ihrer Storage-Klasse abweicht oder eine Warnung ausgelöst wird. Hierfür stehen geführte Schritte oder eine automatisierte Ein-Klick-Behebung zur Verfügung.
 Benachrichtigung per E-Mail und Webhook:: E-Mail- und Webhook-Benachrichtigungskanäle können so konfiguriert werden, dass Warnmeldungen die richtigen Teams erreichen, wenn sich die Storage-Bedingungen ändern. Webhooks lassen sich in bestehende Monitoring- und Incident-Management-Tools integrieren.
 
 
-Die lokale Bereitstellung über die Konsole unterstützt On-Premises ONTAP Cluster sowie NetApp Backup and Recovery. Sie integriert sich in Active Directory für föderierte Authentifizierung und unterstützt Multi-Faktor-Authentifizierung für lokale Benutzer.
+Das lokale Deployment von Console unterstützt On-Premises ONTAP Cluster, StorageGRID und E-Series Systeme, NetApp Backup and Recovery und link:https://docs.netapp.com/us-en/console-local/task-disaster-rec-setup.html["NetApp Disaster Recovery"^]. Es integriert sich in Active Directory und unterstützt die Multi-Faktor-Authentifizierung für lokale Benutzer.
 
-Die lokale Bereitstellung über die Konsole eignet sich am besten für Organisationen mit großen On-Premises ONTAP Umgebungen, die eine richtlinienbasierte Bereitstellung, automatisierte Compliance-Prüfungen und vollständige Datenhoheit benötigen.
-
-link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Informationen zum lokalen NetApp Console Deployment."^]
+link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Informationen zur lokalen Bereitstellung der NetApp Console"^].
 
 
 
@@ -71,19 +70,19 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | Funktion | NetApp Console | NetApp Console lokale Bereitstellung 
 
 
-| On-Premises- ONTAP -Cluster | Ja (erfordert Console agent) | Ja (direkte Kommunikation von der Console-virtuellen Maschine) 
+| On-Premises- ONTAP -Cluster | Ja (erfordert Console agent) | Ja (direkte Kommunikation von der lokalen Deployment VM der Console) 
 
 
 | Cloud-Speichersysteme (Amazon FSx for ONTAP, Cloud Volumes ONTAP, Amazon S3 und andere) | Ja | Nein 
 
 
-| E-Series und StorageGRID | Ja | Nein 
+| E-Series und StorageGRID | Ja | Ja 
 
 
 | NetApp Backup and Recovery | Ja | Ja 
 
 
-| NetApp Disaster Recovery | Ja | Nein 
+| NetApp Disaster Recovery | Ja | Ja 
 
 
 | NetApp Ransomware Resilience | Ja | Nein 
@@ -111,6 +110,12 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 
 
 | Integration großer Sprachmodelle für KI-gestützte Abläufe | Nein | Ja 
+
+
+| ONTAP Upgrades | Ja | Ja 
+
+
+| ONTAP MetroCluster | Nein | Ja 
 |===
 
 
@@ -122,7 +127,7 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | Funktion | NetApp Console | NetApp Console lokale Bereitstellung 
 
 
-| Bereitstellungsmodell | Software as a Service, gehostet von NetApp (verschiedene Bereitstellungsmodi verfügbar) | Selbstgehostete virtuelle Maschine in Ihrer eigenen Infrastruktur 
+| Bereitstellungsmodell | Software as a Service, gehostet von NetApp. Im eingeschränkten Modus und im privaten Modus erfolgt die Installation in Ihrer eigenen Umgebung. | Selbstgehostete VM in Ihrer eigenen Infrastruktur 
 
 
 | Konsolenagent erforderlich | Ja | Nein 
@@ -131,10 +136,10 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | Software-Upgrades | Automatisch, verwaltet von NetApp | Handbuch 
 
 
-| Zugriff auf die Benutzeroberfläche | NetApp Console Anwendung (Internet- oder virtueller Maschinenzugriff) | Virtuelle Konsolenmaschine (lokal, keine Internetverbindung erforderlich) 
+| Zugriff auf die Benutzeroberfläche | NetApp Console Applikation (Internet- oder VM-Zugriff) | Console lokale Deployment VM 
 
 
-| Datenhoheit | Der Management-Datenverkehr geht an die NetApp Console Plattform | Kein Daten- oder Verwaltungsverkehr verlässt Ihre Umgebung 
+| Datenhoheit | Der Management-Datenverkehr geht an die NetApp Console Plattform | Der Verwaltungsdatenverkehr verbleibt in Ihrer Umgebung, mit Ausnahme von AutoSupport Nachrichten, Backup and Recovery Backups in Amazon S3 oder Azure Blob Storage sowie Anfragen an den von Ihnen konfigurierten Endpunkt für das Large Language Model. 
 
 
 | Active Directory Integration | Nein | Ja 
