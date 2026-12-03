@@ -129,7 +129,7 @@ Beachten Sie Folgendes:
 
 * BYOL
 +
-Für Cloud Volumes ONTAP werden mit BYOL sowohl kapazitätsbasierte als auch knotenbasierte Lizenzierungen unterstützt.
+Für Cloud Volumes ONTAP wird bei BYOL nur die kapazitätsbasierte Lizenzierung unterstützt.
 
 
 | Nein 
