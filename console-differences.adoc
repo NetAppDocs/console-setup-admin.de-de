@@ -16,8 +16,8 @@ summary: 'Vergleich von NetApp Console (SaaS) mit der lokalen Bereitstellung von
 [role="lead"]
 Ein Vergleich von NetApp Console und NetApp Console local deployment zeigt, welche Lösung für Ihre Umgebung, Storage Systeme und Datenservices geeignet ist. NetApp Console verwendet Console-Agenten, die Sie in Ihrer Umgebung einsetzen. Console local deployment ist eine agentenlose virtuelle Maschine (VM), die lokale ONTAP-, StorageGRID- und E-Series-Systeme mit richtliniengesteuertem Storage-Management managt.
 
-
-NOTE: NetApp Console ist die richtige Wahl, wenn Sie Cloud- und On-Premises-Umgebungen managen und NetApp die Plattforminfrastruktur überlassen möchten. NetApp Console local deployment ist die richtige Wahl, wenn Sie eine große On-Premises-Storage-Umgebung managen und eine richtliniengesteuerte Storage-Verwaltung sowie Verwaltungsdatenverkehr benötigen, der in Ihrer eigenen Infrastruktur verbleibt.
+[role="lead"]
+NetApp Console ist die richtige Wahl, wenn Sie Cloud- und On-Premises-Umgebungen managen und NetApp die Plattforminfrastruktur überlassen möchten. NetApp Console local deployment ist die richtige Wahl, wenn Sie eine große On-Premises-Storage-Umgebung managen und eine richtliniengesteuerte Storage-Verwaltung sowie Verwaltungsdatenverkehr benötigen, der in Ihrer eigenen Infrastruktur verbleibt.
 
 
 
